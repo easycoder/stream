@@ -128,7 +128,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     echo '<div class="url">' . htmlspecialchars($fileUrl) . '</div>';
     echo '<p><button class="btn" onclick="navigator.clipboard.writeText(\'' . htmlspecialchars($fileUrl, ENT_QUOTES) . '\').then(()=>this.textContent=\'Copied!\')">Copy URL</button>';
     echo ' <a class="btn" href="' . htmlspecialchars($fileUrl) . '" target="_blank">View file</a>';
-    echo ' <a class="btn btn-quiet" href="admin.html" onclick="if (window.history.length > 2) { window.history.go(-2); return false; }">Back to admin</a></p>';
+    // The upload page was opened from the form in a new tab, so Back to admin
+    // focuses that tab and closes this one; the form's unsaved data stays put.
+    echo ' <a class="btn btn-quiet" href="admin.html" onclick="if (window.opener && !window.opener.closed) { window.opener.focus(); window.close(); return false; } if (window.history.length > 2) { window.history.go(-2); return false; }">Back to admin</a></p>';
     echo '<script>try{localStorage.setItem(\'stream.pendingDocumentUrl\', ' . json_encode($fileUrl) . ');}catch(e){}</script>';
     echo '</div></body></html>';
     exit;
@@ -210,7 +212,8 @@ $presetName = isset($_GET['name']) ? htmlspecialchars(trim($_GET['name'])) : '';
     <input type="file" id="file" name="file" required>
 
     <button type="submit" class="btn">Upload</button>
-    <button type="button" class="btn btn-quiet" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'admin.html'; }">Cancel</button>
+    <!-- Cancel closes the upload tab opened from the form; otherwise it falls back to history. -->
+    <button type="button" class="btn btn-quiet" onclick="if (window.opener && !window.opener.closed) { window.opener.focus(); window.close(); } else if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'admin.html'; }">Cancel</button>
 </form>
 <div class="note">
     After upload, the page will show a URL. Copy it and paste it into the

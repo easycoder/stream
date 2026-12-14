@@ -81,7 +81,7 @@
     input TributeUrlInput
     button TributeUrlBtn
     input DocumentUrlInput
-    button DocumentUrlBtn
+    a DocumentUrlBtn
     button DocumentUploadBtn
     div ModalStatus
     button DeleteBtn
@@ -665,9 +665,10 @@
     on change PaidInput gosub OnPaidToggle
     on click RecordingUrlBtn gosub OnOpenRecordingUrl
     on click TributeUrlBtn gosub OnOpenTributeUrl
-    on click DocumentUrlBtn gosub OnOpenDocumentUrl
     on click DocumentUploadBtn gosub OnUploadDocument
     on change DocumentUrlInput gosub OnDocumentUrlChanged
+    ! The anchor's only click logic: refuse the empty href, otherwise let the browser follow it.
+    set attribute `onclick` of DocumentUrlBtn to `if (this.getAttribute('href') === '#') return false;`
     on click GeneralTabBtn gosub ShowGeneralTab
     on click ContactsTabBtn gosub ShowContactsTab
     on click DataTabBtn gosub ShowDataTab
@@ -711,7 +712,7 @@
     fork to Heartbeat
     fork to WatchForUploadedDocument
     stop
-!! @hash 8aea588d
+!! @hash 74005c44
 !!!
 !! Login: POST credentials to login.php, on success show the admin panel
 !! and load data.
@@ -1329,7 +1330,7 @@ In the meantime, here is a link to a recording of the stream, for those who may 
     set the content of TributeUrlInput to ``
     set attribute `disabled` of TributeUrlBtn to `disabled`
     set the content of DocumentUrlInput to ``
-    set attribute `disabled` of DocumentUrlBtn to `disabled`
+    gosub OnDocumentUrlChanged
     set the content of ModalTitle to `Add booking`
     set style `display` of DeleteBtn to `none`
     set the content of ModalStatus to ``
@@ -1337,7 +1338,7 @@ In the meantime, here is a link to a recording of the stream, for those who may 
     gosub SelectKindService
     set style `display` of Overlay to `flex`
     return
-!! @hash 816c08cf
+!! @hash 1f0d73ae
 !!!
 !! PopulateForm: fill the modal with the current Row's data.
 PopulateForm:
@@ -1485,13 +1486,10 @@ PopulateForm:
 
     put property `document_url` of Row into TempStr
     set the content of DocumentUrlInput to TempStr
-    if TempStr is not empty
-        remove attribute `disabled` of DocumentUrlBtn
-    else
-        set attribute `disabled` of DocumentUrlBtn to `disabled`
+    gosub OnDocumentUrlChanged
 
     return
-!! @hash 77396148
+!! @hash 2fa85e6b
 !!!
 !! Kind selection: show the sections each kind needs and relabel the shared Name field.
 !!
@@ -3184,14 +3182,6 @@ OnOpenTributeUrl:
     return
 !! @hash 0d91077e
 !!!
-!! OnOpenDocumentUrl: navigate to the document URL in the current tab.
-OnOpenDocumentUrl:
-    put the content of DocumentUrlInput into TargetUrl
-    if TargetUrl is not empty
-        location TargetUrl
-    return
-!! @hash 765edc40
-!!!
 !! OnUploadDocument: open the upload page in a new tab, pre-filled with the date and a filename built from the date, time and description.
 OnUploadDocument:
     put the content of DateInput into BookingDate
@@ -3199,9 +3189,9 @@ OnUploadDocument:
     gosub BuildUploadFileName
     ! UploadFileName is already URL-safe, so it drops straight into the query string.
     put `/upload.php?date=` cat BookingDate cat `&name=` cat UploadFileName into DocumentUpPath
-    location DocumentUpPath
+    location new DocumentUpPath
     return
-!! @hash eb20dfd4
+!! @hash 16c38ecf
 !!!
 !! BuildUploadFileName: compose the upload filename from the date, time and description already in the form.
 !!
@@ -3274,11 +3264,11 @@ WatchForUploadedDocument:
         if UploadedDocUrl is not empty
         begin
             set the content of DocumentUrlInput to UploadedDocUrl
-            remove attribute `disabled` of DocumentUrlBtn
+            gosub OnDocumentUrlChanged
             put `` into storage as `stream.pendingDocumentUrl`
         end
     end
-!! @hash 89553489
+!! @hash 87a28913
 !!!
 !! Heartbeat: keep the server-side session alive while the page stays open.
 !!
@@ -3294,16 +3284,29 @@ Heartbeat:
 !! @hash eb197cb0
 !!!
 
-!! OnDocumentUrlChanged: keep the View button in step with the Document field.
+!! OnDocumentUrlChanged: keep the Document arrow's link and enabled state in step with the field.
 !!
-!! Previously the button only recalculated when the form was populated, so it could sit inactive after a URL had been typed or pasted in.
+!! The arrow is a link now, so its href follows the field as well as its enabled state. The opacity carries the disabled look and `tabindex` keeps it out of the tab order until a URL is present; the link itself must stay the mouse hit target, because a pointer-events-none link misses the first click after a paste — the blur that frees the change event only happens on mousedown.
+!!
+!! A one-line inline `onclick` guard refuses only the empty `#` case; there is deliberately no AllSpeak `on click` handler, because the runtime's click handler returns false and would cancel the link's default action.
 OnDocumentUrlChanged:
-    if the content of DocumentUrlInput is not empty
+    put the content of DocumentUrlInput into TargetUrl
+    if TargetUrl is not empty
+    begin
+        set attribute `href` of DocumentUrlBtn to TargetUrl
         remove attribute `disabled` of DocumentUrlBtn
+        remove attribute `tabindex` of DocumentUrlBtn
+        set style `opacity` of DocumentUrlBtn to `1`
+    end
     else
+    begin
+        set attribute `href` of DocumentUrlBtn to `#`
         set attribute `disabled` of DocumentUrlBtn to `disabled`
+        set attribute `tabindex` of DocumentUrlBtn to `-1`
+        set style `opacity` of DocumentUrlBtn to `0.5`
+    end
     return
-!! @hash de8f0716
+!! @hash a2612af8
 !!!
 !! OnEmail1: fetch email template, substitute record data, build mailto: URI,
 !! and open in the default email client.

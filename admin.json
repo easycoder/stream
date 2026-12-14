@@ -1398,8 +1398,13 @@
               "min-width": "0"
             },
             "$DocumentUrlBtn": {
-              "#element": "button",
+              "#element": "a",
               "@id": "document-url-btn",
+              "@href": "#",
+              "@target": "_blank",
+              "@rel": "noopener noreferrer",
+              "@tabindex": "-1",
+              "@disabled": "disabled",
               "padding": "0.2em 0.5em",
               "cursor": "pointer",
               "font-size": "1em",
@@ -1407,7 +1412,9 @@
               "border": "1px solid #bbb",
               "border-radius": "3px",
               "flex-shrink": "0",
-              "disabled": true,
+              "display": "inline-block",
+              "text-decoration": "none",
+              "color": "#333",
               "#content": "\u2197"
             },
             "$DocumentUploadBtn": {
