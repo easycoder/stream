@@ -59,6 +59,7 @@
     input ClientEmailInput
     input DacastInput
     input StreamUrlInput
+    input StreamKeyInput
     input RecordingUrlInput
     button RecordingUrlBtn
     input MileageInput
@@ -106,6 +107,7 @@
     div ClientEmailRow
     div DacastRow
     div StreamUrlRow
+    div StreamKeyRow
     div MileageRow
     div FeesRow
     div LinkSentRow
@@ -453,6 +455,7 @@
     attach ClientEmailInput to `client-email-input`
     attach DacastInput to `dacast-input`
     attach StreamUrlInput to `stream-url-input`
+    attach StreamKeyInput to `stream-key-input`
     attach RecordingUrlInput to `recording-url-input`
     attach RecordingUrlBtn to `recording-url-btn`
     attach LocationRow to `location-row`
@@ -463,6 +466,7 @@
     attach ClientEmailRow to `client-email-row`
     attach DacastRow to `dacast-row`
     attach StreamUrlRow to `stream-url-row`
+    attach StreamKeyRow to `stream-key-row`
     attach MileageRow to `mileage-row`
     attach FeesRow to `fees-row`
     attach LinkSentRow to `link-sent-row`
@@ -705,7 +709,7 @@
     fork to Heartbeat
     fork to WatchForUploadedDocument
     stop
-!! @hash 05adc9d0
+!! @hash 94dad3d4
 !!!
 !! Login: POST credentials to login.php, on success show the admin panel
 !! and load data.
@@ -1299,6 +1303,7 @@ OnAdd:
     set the content of ClientPhoneInput to ``
     set the content of DacastInput to ``
     set the content of StreamUrlInput to ``
+    set the content of StreamKeyInput to ``
     set the content of RecordingUrlInput to ``
     set attribute `disabled` of RecordingUrlBtn to `disabled`
     set the content of MileageInput to `0`
@@ -1330,7 +1335,7 @@ In the meantime, here is a link to a recording of the stream, for those who may 
     gosub SelectKindService
     set style `display` of Overlay to `flex`
     return
-!! @hash a62e860f
+!! @hash 816c08cf
 !!!
 !! PopulateForm: fill the modal with the current Row's data.
 PopulateForm:
@@ -1387,6 +1392,9 @@ PopulateForm:
 
     put property `stream_url` of Row into TempStr
     set the content of StreamUrlInput to TempStr
+
+    put property `stream_key` of Row into TempStr
+    set the content of StreamKeyInput to TempStr
 
     put property `recording_url` of Row into TempStr
     set the content of RecordingUrlInput to TempStr
@@ -1481,7 +1489,7 @@ PopulateForm:
         set attribute `disabled` of DocumentUrlBtn to `disabled`
 
     return
-!! @hash 478ce256
+!! @hash 77396148
 !!!
 !! Kind selection: show the sections each kind needs and relabel the shared Name field.
 !!
@@ -1505,6 +1513,7 @@ SelectKindService:
     set style `display` of ClientPhoneInput to `inline-block`
     set style `display` of DacastInput to `inline-block`
     set style `display` of StreamUrlInput to `inline-block`
+    set style `display` of StreamKeyInput to `inline-block`
     set style `display` of TitleField to `inline-block`
     set style `display` of ContactNameInput to `inline-block`
     set style `display` of ContactRelationInput to `inline-block`
@@ -1522,6 +1531,7 @@ SelectKindService:
     set style `display` of ClientPhoneRow to `flex`
     set style `display` of DacastRow to `flex`
     set style `display` of StreamUrlRow to `flex`
+    set style `display` of StreamKeyRow to `flex`
     set style `display` of MileageRow to `flex`
     set style `display` of FeesRow to `flex`
     set style `display` of LinkSentRow to `flex`
@@ -1557,6 +1567,7 @@ SelectKindExpense:
     set style `display` of ClientPhoneRow to `none`
     set style `display` of DacastRow to `none`
     set style `display` of StreamUrlRow to `none`
+    set style `display` of StreamKeyRow to `none`
     set style `display` of MileageRow to `none`
     set style `display` of FeesRow to `none`
     set style `display` of LinkSentRow to `none`
@@ -1589,6 +1600,7 @@ SelectKindSlideshow:
     set style `display` of ClientPhoneInput to `inline-block`
     set style `display` of DacastInput to `none`
     set style `display` of StreamUrlInput to `none`
+    set style `display` of StreamKeyInput to `none`
     set style `display` of TitleField to `none`
     set style `display` of ContactNameInput to `none`
     set style `display` of ContactRelationInput to `none`
@@ -1606,6 +1618,7 @@ SelectKindSlideshow:
     set style `display` of ClientPhoneRow to `flex`
     set style `display` of DacastRow to `none`
     set style `display` of StreamUrlRow to `none`
+    set style `display` of StreamKeyRow to `none`
     set style `display` of MileageRow to `none`
     set style `display` of FeesRow to `none`
     set style `display` of LinkSentRow to `none`
@@ -1622,7 +1635,7 @@ SelectKindSlideshow:
     set style `display` of NotesRow to `flex`
     gosub SyncTabsToKind
     return
-!! @hash b3c4144f
+!! @hash d5f98da0
 !!!
 !! Form tabs: the kind buttons and the Save/Cancel/Delete row belong to the whole modal; only the field panel switches.
 !!
@@ -2945,6 +2958,8 @@ OnSave:
     put BodyText cat `,` into BodyText
     gosub JsonAddString with `stream_url`
     put BodyText cat `,` into BodyText
+    gosub JsonAddString with `stream_key`
+    put BodyText cat `,` into BodyText
     gosub JsonAddString with `recording_url`
     put BodyText cat `,` into BodyText
     gosub JsonAddNumber with `mileage`
@@ -3027,7 +3042,7 @@ OnSave:
     wait 3 seconds
     set the content of ModalStatus to ``
     return
-!! @hash dc7a447a
+!! @hash 3f19f4df
 !!!
 !! PostSave: POST the assembled record and report the outcome.
 !!
@@ -3564,6 +3579,7 @@ JsonAddString:
     else if Key is `client_phone` put the content of ClientPhoneInput into TempStr2
     else if Key is `dacast_id` put the content of DacastInput into TempStr2
     else if Key is `stream_url` put the content of StreamUrlInput into TempStr2
+    else if Key is `stream_key` put the content of StreamKeyInput into TempStr2
     else if Key is `recording_url` put the content of RecordingUrlInput into TempStr2
     else if Key is `linkSent` put the content of LinkSentInput into TempStr2
     else if Key is `invoiced` put the content of InvoicedInput into TempStr2
@@ -3601,7 +3617,7 @@ JsonAddString:
 
     put BodyText cat TempStr2 cat `"` into BodyText
     return
-!! @hash 3d49a88a
+!! @hash 5079c03c
 !!!
 !! JsonAddNumber: append "key":value to BodyText (no quotes around value).
 !! Mileage/Expense/Fees inputs are in display format (miles/pounds);

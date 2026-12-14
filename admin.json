@@ -491,6 +491,7 @@
             "flex-direction": "column",
             "#": [
               "$StreamUrlRow",
+              "$StreamKeyRow",
               "$DacastRow",
               "$RecordingUrlRow",
               "$TributeUrlRow",
@@ -866,6 +867,35 @@
               "@id": "stream-url-input",
               "@type": "url",
               "@placeholder": "https://...",
+              "padding": "0.3em",
+              "font-size": "1em",
+              "flex": "1",
+              "min-width": "0"
+            },
+            "display": "flex",
+            "align-items": "center",
+            "gap": "0.5em"
+          },
+          "$StreamKeyRow": {
+            "#element": "div",
+            "@id": "stream-key-row",
+            "#": [
+              "$StreamKeyLabel",
+              "$StreamKeyInput"
+            ],
+            "$StreamKeyLabel": {
+              "#element": "label",
+              "#content": "Stream Key",
+              "font-size": "0.85em",
+              "color": "#555",
+              "width": "120px",
+              "flex-shrink": "0"
+            },
+            "$StreamKeyInput": {
+              "#element": "input",
+              "@id": "stream-key-input",
+              "@type": "text",
+              "@placeholder": "Stream key",
               "padding": "0.3em",
               "font-size": "1em",
               "flex": "1",

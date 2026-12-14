@@ -1,4 +1,4 @@
-From: Graham <tech@topcelebrant.com>
+From: Graham <video@eclecity.net>
 To: [CONTACT EMAIL]
 CC: [CLIENT EMAIL]
 Subject: Live Stream & Record for T/L [DECEASED] at [LOCATION] - [DATE] [TIME]
@@ -12,7 +12,7 @@ My name is Graham. May I begin by sending you my condolences on the loss of your
 
 [CLIENT REP] at [CLIENT COMPANY] contacted me regarding Live Streaming and Recording the service at [LOCATION] on [DATE] at [TIME].
 
-My business is to record funeral ceremonies and produce fully edited high-definition videos, and as part of this service I also set up a camera for live streaming. I am usually successful but I cannot offer a guarantee as there are factors outside my control. Please see the notes below.
+My business is to record funeral ceremonies and produce fully edited high-definition videos, and as part of this service I also set up one or more cameras for live streaming. I am usually successful but I cannot offer a guarantee as there are factors outside my control. Please see the notes below.
 
 When filming I use up to 4 cameras placed discreetly in the best locations I can find. I aim to have a general view from behind the congregation, then side views from cameras closer to the lectern(s) and altar. When editing I do not remove any part of the service but cut between the cameras to get the most appropriate view, and use digital zoom while editing to get closer to those speaking. I place a number of sound recorders where they can collect the best sound possible. I do not focus on faces, other than those speaking, or by request.
 
@@ -28,16 +28,17 @@ Graham
 
 Graham Trott
 +44 (0)7402 810448
+https://video.eclecity.net
 -------------------------------
 Filming & Live Streaming
 -------------------------------
 
 Live streaming Notes
 
-In most cases this is successful, but there are 2 situations that can defeat best efforts. One is that the mobile signal inside a church is often quite poor, and most churches do not offer wifi. The other is that streaming uses a lot of data bandwidth, and when a large number of people are present their own mobile phones will be competing for this bandwith even when on mute. Since my live streams do not have priority they can suffer intermittent or even total failure. This problem can also occur where large numbers of phones are connected to the local wifi hotspot. Live streaming relies upon the telephone network and even the BBC has problems with outside broadcast from time to time. It is most reliable at locations that have installed a landline for that exclusive purpose or where a direct satellite link is available. Since neither of these options are available to me, I rely on either the mobile phone network or wifi.
+In nearly all cases this is successful, but there are 2 situations that can defeat best efforts. One is that the mobile signal inside a church - especially one at a remote location - is often quite poor, and most churches do not offer wifi. The other is that streaming uses a lot of data bandwidth, and when a large number of people are present their own mobile phones will be competing for this bandwith even when on mute. Since my live streams do not have priority they can suffer intermittent or even total failure. This problem can also occur where large numbers of phones are connected to the local wifi hotspot. Live streaming relies upon the telephone network and even the BBC has problems with outside broadcast from time to time.
 
-Whether or not the live stream was successful, my camera will still save the streaming video to its own internal memory. I will post this at the original link a few hours after the service.
+Whether or not the live stream was successful, my cameras will still save the streaming video to their own internal memory. I will post this at the original link a few hours after the service.
 
-I always test as close as possible to the start of the service whether a stream can be supported, but this does not ensure that when everyone arrives it will continue to work.
+I always test as close as possible to the start of the service whether a stream can be supported, and usually when everyone arrives it will continue to work.
 
 I always aim to arrive at the church at least an hour before the service.

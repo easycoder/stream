@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<svg width="910" height="610" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="#071b32"/>
+   <stop offset="1" stop-color="#142f4d"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+   <stop stop-color="#c28a36"/>
+   <stop offset="0.5" stop-color="#f0d18b"/>
+   <stop offset="1" stop-color="#bd8735"/>
+  </linearGradient>
+  <clipPath id="photoClip">
+   <path d="m590,0l320,0l0,470l-320,0l0,-470z" id="svg_1"/>
+  </clipPath>
+ </defs>
+ <!-- two service columns -->
+ <g class="layer" display="inline">
+  <title>Layer 1</title>
+  <rect width="910" height="610" fill="#f7f1e6" id="svg_2"/>
+  <rect x="0" y="0" width="910" height="12" fill="url(#gold)" id="svg_3"/>
+  <text x="58" y="88" fill="#102943" font-family="Georgia,serif" font-size="43" font-weight="bold" id="svg_4">A celebration of life,</text>
+  <text x="58" y="137" fill="#102943" font-family="Georgia,serif" font-size="33" id="svg_5" style="cursor: move;">Bringing everyone together, wherever they may be.</text>
+  <rect x="58" y="165" width="794" height="3" fill="url(#gold)" id="svg_6"/>
+  <g fill="#b78332" stroke="#b78332" stroke-width="3" fill-opacity="0.08" id="svg_7" transform="matrix(1.00833 0 0 1 -8.60417 0)">
+   <circle cx="105" cy="238" r="30" id="svg_8"/>
+   <path d="m83,250q22,-32 44,0m-22,-43l0,29" fill="none" id="svg_9"/>
+   <circle cx="520" cy="238" r="30" id="svg_10"/>
+   <rect x="500" y="222" width="40" height="31" rx="3" fill="none" id="svg_11"/>
+   <path d="m505,246l11,-11l9,8l9,-12" fill="none" id="svg_12"/>
+  </g>
+  <text x="155" y="232" fill="#102943" font-family="Georgia,serif" font-size="31" font-weight="bold" id="svg_13" transform="matrix(1 0 0 1 -7 0)">Livestreaming</text>
+  <text x="155" y="270" fill="#102943" font-family="Arial,sans-serif" font-size="17" id="svg_14" transform="matrix(1 0 0 1 -7 0)">For family and friends unable to attend.</text>
+  <text x="155" y="300" fill="#102943" font-family="Arial,sans-serif" font-size="17" id="svg_15" transform="matrix(1 0 0 1 -7 -3)">Family videos can be included in  the</text>
+  <text x="155" y="326" fill="#102943" font-family="Arial,sans-serif" font-size="17" id="svg_16" transform="matrix(1 0 0 1 -7 0)">service stream.</text>
+  <path d="m475,195l0,161" stroke="#d0a04b" stroke-width="2" id="svg_17"/>
+  <text x="570" y="232" fill="#102943" font-family="Georgia,serif" font-size="31" font-weight="bold" id="svg_18">Memorial videos</text>
+  <text x="570" y="270" fill="#102943" font-family="Arial,sans-serif" font-size="17" id="svg_19">A carefully edited, lasting record.</text>
+  <text x="570" y="300" fill="#102943" font-family="Arial,sans-serif" font-size="17" id="svg_20" transform="matrix(1 0 0 1 0 -3)">Family photographs, videos and</text>
+  <text x="570" y="326" fill="#102943" font-family="Arial,sans-serif" font-size="17" id="svg_21" transform="matrix(1 0 0 1 0 -3)">scrolling text can be woven into</text>
+  <path d="m58,383l794,0" stroke="#d0a04b" stroke-width="2" id="svg_22"/>
+  <text x="455" y="430" text-anchor="middle" fill="#102943" font-family="Georgia,serif" font-size="30" font-style="italic" id="svg_23" transform="matrix(1 0 0 1 0 2)">Discreet. Professional. Personal.</text>
+  <text x="455" y="478" text-anchor="middle" fill="#102943" font-family="Arial,sans-serif" font-size="21" id="svg_24">A respectful service, designed to let the occasion take centre stage.</text>
+  <rect x="0" y="525" width="910" height="85" fill="url(#navy)" id="svg_25"/>
+  <path d="m0,525q260,-25 500,0t410,-10" stroke="url(#gold)" stroke-width="7" fill="none" id="svg_26"/>
+  <text x="455" y="558" text-anchor="middle" fill="#fffaf0" font-family="Georgia,serif" font-size="25" id="svg_27">Graham Trott  •  07402 810448</text>
+  <text x="455" y="590" text-anchor="middle" fill="#fffaf0" font-family="Arial,sans-serif" font-size="20" id="svg_28">video@eclecity.net  •  video.eclecity.net</text>
+  <text x="570" y="326" fill="#102943" font-family="Arial,sans-serif" font-size="17" id="svg_29" transform="matrix(1 0 0 1 0.234985 25)">the finished film.</text>
+ </g>
+</svg>

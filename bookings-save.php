@@ -101,6 +101,7 @@ $record = [
     'title'            => $body['title']           ?? '',
     'dacast_id'        => $body['dacast_id']       ?? '',
     'stream_url'       => $body['stream_url']      ?? '',
+    'stream_key'       => $body['stream_key']      ?? '',
     'recording_url'    => $body['recording_url']   ?? '',
     'contact_name'     => $body['contact_name']    ?? '',
     'contact_relation' => $body['contact_relation'] ?? '',
