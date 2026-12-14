@@ -99,6 +99,7 @@
     div SubDiv
     div GrandDiv
     div CellDiv
+    div TimeRow
     div LocationRow
     div PostcodeRow
     div DistanceRow
@@ -459,6 +460,7 @@
     attach RecordingUrlInput to `recording-url-input`
     attach RecordingUrlBtn to `recording-url-btn`
     attach LocationRow to `location-row`
+    attach TimeRow to `time-row`
     attach PostcodeRow to `postcode-row`
     attach DistanceRow to `distance-row`
     attach ContactRow to `contact-row`
@@ -709,7 +711,7 @@
     fork to Heartbeat
     fork to WatchForUploadedDocument
     stop
-!! @hash 94dad3d4
+!! @hash 8aea588d
 !!!
 !! Login: POST credentials to login.php, on success show the admin panel
 !! and load data.
@@ -1493,7 +1495,7 @@ PopulateForm:
 !!!
 !! Kind selection: show the sections each kind needs and relabel the shared Name field.
 !!
-!! An expense has no deceased name: that field carries the purchased item's description, so the label and placeholder switch to Item / Description.
+!! An expense has no deceased name: that field carries the purchased item's description, so the label and placeholder switch to Item / Description. An expense has no time either, so the Time row is hidden for that kind; a service and a slideshow still show it.
 !!
 !! Postcode and Distance are never shown in the main form — the location picker fills them behind the scenes — so their rows stay hidden for every kind and are not part of these toggles.
 !!
@@ -1524,6 +1526,7 @@ SelectKindService:
     set style `display` of TributeUrlInput to `inline-block`
     set style `display` of DocumentUrlInput to `inline-block`
     ! Show all rows for Service variant
+    set style `display` of TimeRow to `flex`
     set style `display` of LocationRow to `flex`
     set style `display` of ContactRow to `flex`
     set style `display` of ClientRow to `flex`
@@ -1560,6 +1563,7 @@ SelectKindExpense:
     set style `display` of NameInput to `inline-block`
     set style `display` of NotesInput to `inline-block`
     set style `display` of DocumentUrlInput to `inline-block`
+    set style `display` of TimeRow to `none`
     set style `display` of LocationRow to `none`
     set style `display` of ContactRow to `none`
     set style `display` of ClientRow to `none`
@@ -1611,6 +1615,7 @@ SelectKindSlideshow:
     set style `display` of TributeUrlInput to `none`
     set style `display` of DocumentUrlInput to `none`
     ! Slideshow: show Name, Location, Contact, Client, ClientEmail, Notes rows; hide everything else
+    set style `display` of TimeRow to `flex`
     set style `display` of LocationRow to `flex`
     set style `display` of ContactRow to `flex`
     set style `display` of ClientRow to `flex`
@@ -1635,7 +1640,7 @@ SelectKindSlideshow:
     set style `display` of NotesRow to `flex`
     gosub SyncTabsToKind
     return
-!! @hash d5f98da0
+!! @hash be85d6eb
 !!!
 !! Form tabs: the kind buttons and the Save/Cancel/Delete row belong to the whole modal; only the field panel switches.
 !!
@@ -3200,11 +3205,14 @@ OnUploadDocument:
 !!!
 !! BuildUploadFileName: compose the upload filename from the date, time and description already in the form.
 !!
-!! The result reads YYMMDD-HHMM-Description, e.g. `260911-1430-Streaming-license`. Date and time are optional, so a half-filled form still yields a usable name. Only letters and digits survive, spaces become hyphens, and everything else is dropped — the same cleaning MakeSlug applies, which is what makes the value safe to put straight into the upload URL's query string without percent-encoding.
+!! The result reads YYMMDD-HHMM-Description, e.g. `260911-1430-Streaming-license`. Date and time are optional, so a half-filled form still yields a usable name. Letters and digits survive, spaces become single hyphens, and leading, trailing or repeated spaces add no extra hyphen — the same cleaning MakeSlug applies, which is what makes the value safe to put straight into the upload URL's query string without percent-encoding.
+!!
+!! One hyphen per part, never two: the host's ModSecurity SQL-injection rule reads `--` as an SQL comment and blocks the upload before PHP runs. Every multi-statement arm is wrapped in `begin`/`end`, because an indented line on its own is one statement — an unwrapped arm runs its later lines unconditionally, which is how an empty time once added a stray hyphen.
 BuildUploadFileName:
     put `` into UploadFileName
 
     if BookingDate is not empty
+    begin
         ! BookingDate is YYYY-MM-DD; take YY MM DD by position.
         put from 2 of BookingDate into TempStr
         put left 2 of TempStr into YYStr
@@ -3213,18 +3221,21 @@ BuildUploadFileName:
         put from 8 of BookingDate into TempStr
         put left 2 of TempStr into Dd
         put YYStr cat Mo cat Dd into UploadFileName
+    end
 
     put the content of TimeInput into TempStr2
     if TempStr2 is not empty and UploadFileName is not empty
+    begin
         ! TimeInput is HH:MM; keep just the hours and the minutes.
         put left 2 of TempStr2 into HhStr
         put from 3 of TempStr2 into MmStr
         put left 2 of MmStr into MmStr
         put UploadFileName cat `-` cat HhStr cat MmStr into UploadFileName
+    end
 
     ! Clean the description into TempStr: keep alnum, spaces become hyphens.
     put `` into TempStr
-    put BookingName into TempStr2
+    put trim BookingName into TempStr2
     put the length of TempStr2 into SortK
     put 0 into J
     while J is less than SortK
@@ -3237,16 +3248,20 @@ BuildUploadFileName:
         else if Ch is not less than `0` and Ch is not greater than `9`
             put TempStr cat Ch into TempStr
         else if Ch is ` `
-            put TempStr cat `-` into TempStr
+            if TempStr is not empty
+                if right 1 of TempStr is not `-`
+                    put TempStr cat `-` into TempStr
         add 1 to J
     end
 
     if TempStr is not empty
+    begin
         if UploadFileName is not empty
             put UploadFileName cat `-` into UploadFileName
         put UploadFileName cat TempStr into UploadFileName
+    end
     return
-!! @hash e4e491fe
+!! @hash e03ae480
 !!!
 !! WatchForUploadedDocument: poll browser storage for a document path handed over by the upload page.
 !!
@@ -3525,7 +3540,7 @@ DoDelete:
 !!!
 !! MakeSlug: produce a URL-safe slug from BookingDate and BookingName.
 !! Output format: YYMMDD-Firstname-Lastname (e.g. "260527-Eugenia-Manojlovic").
-!! Strips non-alphanumeric characters; replaces spaces with hyphens.
+!! Strips non-alphanumeric characters; spaces become single hyphens, with leading, trailing and repeated spaces adding no extra hyphen.
 MakeSlug:
     ! BookingDate is YYYY-MM-DD; extract YY, MM, DD by position.
     put from 2 of BookingDate into TempStr    ! 26-06-12
@@ -3538,7 +3553,7 @@ MakeSlug:
 
     ! Clean the name: keep only alnum, space -> hyphen
     put TempStr cat `-` into TempStr
-    put BookingName into TempStr2
+    put trim BookingName into TempStr2
     put the length of TempStr2 into SortK
     put 0 into J
     while J is less than SortK
@@ -3551,12 +3566,13 @@ MakeSlug:
         else if Ch is not less than `0` and Ch is not greater than `9`
             put TempStr cat Ch into TempStr
         else if Ch is ` `
-            put TempStr cat `-` into TempStr
+            if right 1 of TempStr is not `-`
+                put TempStr cat `-` into TempStr
         add 1 to J
     end
     ! TempStr is now the slug
     return
-!! @hash 4afc88bd
+!! @hash 8d108918
 !!!
 !! JsonAddString: append "key":"value" to BodyText. Reads from the
 !! corresponding input field for the given key.

@@ -1,15 +1,6 @@
 # What changed
 
-No deploy needed. Reopen `promo/website/index.html` in the editor — the page
-should look exactly as before.
+**Deploy** (`./deploy.sh`), then reload the admin page.
 
-- `promo/website/index.html` was a single minified line; it is now indented,
-  one element per line, with the prose paragraphs left whole. Markup, text and
-  rendering are unchanged (checked element-for-element at desktop and mobile
-  widths).
-- `promo/website/style.css` is still minified — ask if you want the same
-  treatment for it.
-
-Still pending from the previous change: deploy (`./deploy.sh`), then reload the
-admin page. The booking form's Data tab has a new **Stream Key** field under
-**Stream URL**.
+- The **Time** row is now hidden for an **expense** in the booking modal; it stays on service and slideshow. `admin.json` gives the row an id and `admin-main.allspeak` binds it, so `SelectKindExpense` can hide it and the other two kinds restore it.
+- Still pending from the previous change: the upload filename builder trims the name and collapses a double space as well as the stray time hyphen, so it no longer produces `--` (the host firewall read it as an SQL comment and returned a 500-style page); the prefilled name is now `261211-Business-cards`.
