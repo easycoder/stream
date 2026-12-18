@@ -1103,6 +1103,8 @@ OnRowClick:
 !! EmitSubtotal: render a monthly subtotal row.
 !!
 !! On mobile portrait it is a full-width month divider instead: the expense and fees figures it carries between the label and the end of the row have no columns to sit in there.
+!!
+!! The year in the label is the calendar year of the bookings, not the financial year's opening year: January to March take the second year of the FY pair, since the FY starts in April.
 EmitSubtotal:
     if LastFy is empty
         return
@@ -1117,6 +1119,11 @@ EmitSubtotal:
     split Parts on `-`
     index Parts to 0
     put Parts into Yy
+    if the value of LastMm is less than 4
+    begin
+        put the value of Yy into Yy
+        add 1 to Yy
+    end
     put MonthLabel cat ` ` cat Yy into MonthLabel
 
     create SubDiv in LogBody
@@ -1157,7 +1164,7 @@ EmitSubtotal:
     create CellDiv in SubDiv
     create CellDiv in SubDiv
     return
-!! @hash df4fa3c6
+!! @hash c9dbc9a7
 !!!
 !! EmitGrandTotal: render the grand total row.
 !!

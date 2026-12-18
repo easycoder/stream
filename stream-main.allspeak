@@ -14,7 +14,11 @@
     div RecordingTitle
     div RecordingPara
     div RecordingLink
+    input PwaUrlInput
+    button PwaCopyBtn
+    button PwaReturnBtn
     variable Mobile
+    variable PwaUrl
     variable Deceased
     variable RecordingUrl
     variable RecordingText
@@ -53,6 +57,9 @@
     attach RecordingTitle to `recording-title`
     attach RecordingPara to `recording-para`
     attach RecordingLink to `recording-link`
+    attach PwaUrlInput to `pwa-url-input`
+    attach PwaCopyBtn to `pwa-copy-button`
+    attach PwaReturnBtn to `pwa-return-button`
 
 !   ---- Mobile-portrait font tweak ----
     if mobile and portrait set Mobile
@@ -63,7 +70,15 @@
         set style `font-size` of RecordingPanel to `0.65em`
     end
 
-!! @hash 2f7b9cda
+!! @hash 7e3c9266
+!!!
+
+!! Show the stream URL and the Copy and Return buttons when the viewer runs in the installed app. A standalone window has no address bar, so there is nowhere to copy the link from and no browser Back control to leave the stream with; the bar is styled hidden for a normal browser tab by stream.html and revealed only for `display-mode: standalone`. The script fills the field with the current address and wires the buttons: Copy uses the runtime's copy command on the input, and Return asks the browser for the previous history entry, which is the admin page the stream was opened from.
+    put the location into PwaUrl
+    set the content of PwaUrlInput to PwaUrl
+    on click PwaCopyBtn gosub CopyStreamUrl
+    on click PwaReturnBtn gosub ReturnToAdmin
+!! @hash 5022bddd
 !!!
 
 !! Turn the URL path into a data filename. The slug shape is fixed: `YYMMDD-<name-bits>` — six digits then a hyphen — and the digits double as the date that maps to the directory shard `data/YYYY/MM/DD/<slug>.json`. The .htaccess rewrite only routes digit-prefixed paths here, so the `FirstChar` range guard exists for direct hits on `stream.html` with a hand-typed bad query rather than for normal traffic; on a bare host with no slug we bail out with a "No stream specified." message.
@@ -180,4 +195,22 @@ ShowError:
     set style `display` of ErrorBox to `block`
     return
 !! @hash 86fbbadb
+!!!
+
+!! CopyStreamUrl: copy the viewer address from its read-only field.
+!!
+!! The runtime's copy command expects an input symbol, so the button copies from the field rather than a variable. Selecting the field also leaves the address highlighted as a fallback when a browser refuses the clipboard call.
+CopyStreamUrl:
+    copy PwaUrlInput
+    return
+!! @hash 58421ba7
+!!!
+
+!! ReturnToAdmin: go back to the admin page the stream was opened from.
+!!
+!! The viewer itself is public and can be reached from anywhere, but in the installed app it is opened from the admin panel. Going back keeps that page's state and session instead of reloading the whole app.
+ReturnToAdmin:
+    history back
+    return
+!! @hash 2eaf129a
 !!!

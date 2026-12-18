@@ -646,6 +646,11 @@ EmitSubtotal:
     split Parts on `-`
     index Parts to 0
     put Parts into Yy
+    if the value of LastMm is less than 4
+    begin
+        put the value of Yy into Yy
+        add 1 to Yy
+    end
     put MonthLabel cat Yy cat ` total` into MonthLabel
 
     create SubDiv in LogBody
@@ -687,7 +692,7 @@ EmitSubtotal:
 
     create CellDiv in SubDiv
     return
-!! @hash ffe70c49
+!! @hash 1f4b499b
 !!!
 
 
